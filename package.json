@@ -5,6 +5,7 @@
   "scripts": {
     "api:start": "npx sandbox",
     "api:test": "node tests/http-test.js",
+    "test:language": "node --test tests/language-fallback.test.js",
     "widget:build": "npm run build --workspace=widget",
     "widget:build:preview": "npm run build:preview --workspace=widget",
     "serve": "node utils/stack-server.js",

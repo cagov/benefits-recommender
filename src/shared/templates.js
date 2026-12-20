@@ -118,11 +118,18 @@ const openIcon = /* html */ `
 </svg>
 `;
 
+// Emit lang only for tags this API already produces: a two-letter code,
+// zh-Hans, or zh-Hant.
+const langAttr = (code) =>
+  typeof code === "string" && /^(?:[a-z]{2}|zh-Hans|zh-Hant)$/.test(code)
+    ? ` lang="${code}"`
+    : "";
+
 const defaultLinkHtml = (link) => /* html */ `
 <li>
   <span class="link-icon" aria-hidden="true">${link.graphic}</span>
-  <span class="lead">${link.lead}</span>
-  <a class="catalyst" href="${link.url}" target="_blank" rel="noopener noreferrer">
+  <span class="lead"${langAttr(link.leadLanguage)}>${link.lead}</span>
+  <a class="catalyst"${langAttr(link.catalystLanguage)} href="${link.url}" target="_blank" rel="noopener noreferrer">
     ${link.catalyst}<span class="open-icon" aria-hidden="true">${openIcon}</span>
   </a>
 </li>
@@ -141,7 +148,7 @@ const defaultHtml = (data) => {
       data-language-query="${data.language.query}"
       data-language-selection="${data.language.selection}"
     >
-      <h2>${data.header}</h2>
+      <h2${langAttr(data.headerLanguage)}>${data.header}</h2>
       <ul class="link-list">
         ${linkList}
       </ul>

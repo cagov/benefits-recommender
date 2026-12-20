@@ -39,7 +39,11 @@ const addAnalytics = (linkUrl, analytics, hostDef) => {
  * @property {string} id
  * The id of this target link.
  * @property {string} language
- * The language for this target link.
+ * The language the caller requested. Unchanged from the previous response shape.
+ * @property {string|null} leadLanguage
+ * Catalog language of the lead text that was selected.
+ * @property {string|null} catalystLanguage
+ * Catalog language of the catalyst text that was selected.
  * @property {string} lead
  * The "lead text" of this target link.
  * @property {string} catalyst
@@ -49,6 +53,21 @@ const addAnalytics = (linkUrl, analytics, hostDef) => {
  * @property {string} graphic
  * The SVG icon for this target link, as a string.
  */
+
+/**
+ * Record which catalog language supplied a displayed text field, using the same
+ * requested-then-English order as the existing fallback.
+ * @param {object|undefined} translation
+ * @param {object} english
+ * @param {string} key
+ * @param {string} requestedLanguage
+ * @returns {string|null}
+ */
+const catalogLanguage = (translation, english, key, requestedLanguage) => {
+  if (translation?.[key]) return requestedLanguage;
+  if (english?.[key]) return "en";
+  return null;
+};
 
 /**
  * From the list of target definitions, construct link objects for the given language and host.
@@ -86,6 +105,8 @@ exports.assembleLinks = (targets, language, hostDef) => {
       url: urlWithAnalytics,
       graphic,
       language,
+      leadLanguage: catalogLanguage(translation, en, "lead", language),
+      catalystLanguage: catalogLanguage(translation, en, "catalyst", language),
       id,
     };
   });
