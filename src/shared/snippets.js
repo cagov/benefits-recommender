@@ -31,9 +31,10 @@ exports.assembleSnippets = (snippetDefs, language, hostDef) => {
 
   // Find highest ranked snippet for each placement.
 
-  const header = sortedSnippetDefs.find(
+  const headerSnippet = sortedSnippetDefs.find(
     (snippetDef) => snippetDef.placement === "header"
-  )?.text;
+  );
+  const header = headerSnippet?.text;
 
   const tagline = sortedSnippetDefs.find(
     (snippetDef) => snippetDef.placement === "tagline"
@@ -43,5 +44,10 @@ exports.assembleSnippets = (snippetDefs, language, hostDef) => {
     (snippetDef) => snippetDef.placement === "experiment_name"
   )?.text;
 
-  return { header, tagline, experimentName };
+  return {
+    header,
+    headerLanguage: headerSnippet?.language || null,
+    tagline,
+    experimentName,
+  };
 };
